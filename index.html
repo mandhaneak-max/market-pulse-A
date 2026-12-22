@@ -360,6 +360,108 @@
   .stock-news-item .snsrc{ font-size:10.5px; color: var(--text-faint); margin-bottom:3px; }
   .stock-news-item a{ font-size:12.5px; font-weight:600; text-decoration:none; color: var(--text); }
   .stock-news-item a:hover{ color: var(--blue-chip); }
+
+  /* ====================================================================
+     SignalX v2 additions (charts, fundamentals, compare, portfolio).
+     Purely additive: only NEW sx-* classes, built from the existing CSS
+     variables and existing classes (.category-page, .stock-card, .btn,
+     .stock-news-tab, .impact-chip, ...). No existing rule is changed.
+     ==================================================================== */
+  .sx-page{ z-index:520; }
+  body.sx-open .chat-fab, body.sx-open .stock-fab{ display:none; }
+  .sx-body-pad{ padding-bottom: calc(160px + var(--safe-bottom)); }
+  .sx-row{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; align-items:center; }
+  .sx-row .stock-news-tab{ margin:0; }
+  .sx-row .sx-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+  .stock-news-tab.sx-off{ opacity:.55; }
+
+  .sx-card-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .sx-btn-ghost{ background: transparent; color: var(--text); border:1px solid var(--border); }
+  .sx-btn-ghost:active{ background: var(--bg); }
+  .sx-btn-row{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+
+  .sx-chart-wrap{
+    position:relative; background: var(--card); border:1px solid var(--border);
+    border-radius: var(--radius); overflow:hidden; margin-bottom:10px;
+  }
+  .sx-chart{ width:100%; }
+  .sx-h-main{ height:320px; }
+  .sx-h-sub{ height:110px; }
+  .sx-h-macd{ height:130px; }
+  .sx-legend{
+    position:absolute; top:6px; left:8px; right:66px; z-index:3; pointer-events:none;
+    font-size:10.5px; line-height:1.55; color: var(--text-dim);
+  }
+  .sx-legend b{ color: var(--text); font-weight:650; }
+  .sx-legend .sx-lg{ margin-right:8px; white-space:nowrap; }
+  .sx-pane-label{
+    position:absolute; top:5px; left:8px; z-index:3; pointer-events:none;
+    font-size:10.5px; color: var(--text-dim); font-weight:600;
+  }
+  .sx-pane-label b{ color: var(--text); }
+  .sx-chart-msg{
+    position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center;
+    background: var(--card); color: var(--text-dim); font-size:12.5px; text-align:center; padding:16px;
+  }
+
+  .sx-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px; }
+  .sx-metric{ background: var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; min-width:0; }
+  .sx-metric .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; color: var(--text-faint); font-weight:600; }
+  .sx-metric .v{ font-size:15px; font-weight:700; margin-top:3px; color: var(--text); overflow-wrap:anywhere; }
+  .sx-metric .v.good{ color: var(--green); }
+  .sx-metric .v.weak{ color: var(--red); }
+  .sx-metric .v.ok{ color: var(--amber); }
+  .sx-metric .s{ font-size:10.5px; color: var(--text-faint); margin-top:2px; }
+  .sx-note{ font-size:11px; color: var(--text-faint); line-height:1.5; margin:2px 0 12px; }
+  .sx-sub{ font-size:11.5px; color: var(--text-dim); margin:-2px 0 10px; }
+  .sx-up{ color: var(--green); }
+  .sx-down{ color: var(--red); }
+
+  .sx-input{
+    width:100%; background: var(--bg); color: var(--text); border:1px solid var(--border);
+    border-radius:20px; padding:9px 13px; font-size:12.5px; outline:none; font-family:inherit;
+  }
+  .sx-input::placeholder{ color: var(--text-faint); }
+  .sx-input:focus{ border-color: var(--blue-chip); }
+  .sx-suggest-wrap{ position:relative; margin-bottom:10px; }
+  .sx-form{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px; }
+  .sx-form .sx-span2{ grid-column: 1 / -1; }
+
+  .sx-chip{
+    display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:650;
+    padding:5px 6px 5px 11px; border-radius:999px; background: var(--card); border:1px solid var(--border);
+  }
+  .sx-chip button{
+    border:none; background: transparent; color: var(--text-dim); cursor:pointer; font-size:13px;
+    width:20px; height:20px; border-radius:50%; padding:0; line-height:1;
+  }
+  .sx-chip button:active{ background: var(--bg); }
+
+  .sx-scroll{ overflow-x:auto; margin-bottom:10px; border:1px solid var(--border); border-radius:12px; background: var(--card); }
+  .sx-table{ width:100%; border-collapse:collapse; font-size:12px; }
+  .sx-table th, .sx-table td{ padding:8px 10px; text-align:right; border-top:1px solid var(--border); white-space:nowrap; }
+  .sx-table th:first-child, .sx-table td:first-child{ text-align:left; position:sticky; left:0; background: var(--card); color: var(--text-dim); font-weight:600; }
+  .sx-table thead th{ border-top:none; font-size:11.5px; color: var(--text); font-weight:700; }
+  .sx-table td.best{ color: var(--green); font-weight:700; }
+
+  .sx-hold{ background: var(--card); border:1px solid var(--border); border-radius: var(--radius); padding:12px 14px; margin-bottom:10px; }
+  .sx-hold-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px; }
+  .sx-hold-head .nm{ font-weight:700; font-size:14px; cursor:pointer; }
+  .sx-hold-head .sy{ font-size:11px; color: var(--text-faint); font-weight:600; }
+  .sx-hold-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; font-size:11.5px; color: var(--text-dim); }
+  .sx-hold-grid b{ display:block; color: var(--text); font-size:12.5px; margin-top:1px; }
+  .sx-x{ border:none; background: transparent; color: var(--text-faint); font-size:15px; cursor:pointer; padding:2px 6px; border-radius:8px; }
+  .sx-x:active{ background: var(--bg); }
+
+  .sx-alloc{ display:flex; height:10px; border-radius:999px; overflow:hidden; background: var(--border); margin:8px 0 6px; }
+  .sx-alloc span{ display:block; height:100%; }
+  .sx-alloc-legend{ display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; color: var(--text-dim); margin-bottom:14px; }
+  .sx-alloc-legend i{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
+
+  .sx-ai-kv{ font-size:11.5px; color: var(--text-dim); margin-bottom:10px; }
+  .sx-ai-kv b{ color: var(--text); }
+  .sx-ai-text{ font-size:13px; line-height:1.55; color: var(--text); margin:0; }
+  .sx-ai-card{ background: var(--card); border:1px solid var(--border); border-radius: var(--radius); padding:14px; margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -447,6 +549,11 @@
     <button class="news-cat-btn" id="newsCatCommodityBtn"><span id="newsCatCommodityLabel">🛢️ Commodity News</span></button>
   </div>
 
+  <div class="news-cat-row">
+    <button class="news-cat-btn" id="sxPortfolioBtn"><span>💼 Portfolio</span></button>
+    <button class="news-cat-btn" id="sxCompareBtn"><span>⚖️ Compare Stocks</span></button>
+  </div>
+
   <div class="content-header">
     <h2 id="contentTitle">Today's News</h2>
     <span class="badge-count" id="contentBadge">–</span>
@@ -487,6 +594,32 @@
       <div class="loading-state">Loading…</div>
     </div>
   </div>
+</div>
+
+<!-- SignalX v2: full-page views (reuse the existing .category-page look) -->
+<div class="category-page sx-page" id="sxAnalysisPage">
+  <div class="category-page-header">
+    <button class="category-back-btn" id="sxAnalysisBack" aria-label="Back">←</button>
+    <h2 id="sxAnalysisTitle">Stock Analysis</h2>
+  </div>
+  <div class="category-page-body sx-body-pad" id="sxAnalysisBody"></div>
+</div>
+
+<div class="category-page sx-page" id="sxComparePage">
+  <div class="category-page-header">
+    <button class="category-back-btn" id="sxCompareBack" aria-label="Back">←</button>
+    <h2>Compare Stocks</h2>
+  </div>
+  <div class="category-page-body sx-body-pad" id="sxCompareBody"></div>
+</div>
+
+<div class="category-page sx-page" id="sxPortfolioPage">
+  <div class="category-page-header">
+    <button class="category-back-btn" id="sxPortfolioBack" aria-label="Back">←</button>
+    <h2 style="flex:1;">My Portfolio</h2>
+    <button class="refresh-header-btn" id="sxPortfolioRefresh" aria-label="Refresh prices"><span>↻</span></button>
+  </div>
+  <div class="category-page-body sx-body-pad" id="sxPortfolioBody"></div>
 </div>
 
 <button class="stock-fab" id="stockFab" aria-label="Search a stock">📈</button>
@@ -795,6 +928,7 @@
         <div class="stock-card">
           <div class="stock-card-head"><div><h3>${escapeHtml(data.company_name)}</h3><span class="sym">${escapeHtml(data.symbol)} · ${escapeHtml(data.exchange || "NSE")}</span></div></div>
           <div class="stock-unavailable">Live price temporarily unavailable — showing related news below.</div>
+          ${sxCardActions(data)}
         </div>`;
     }
     const pct = q.pct_change || 0;
@@ -811,6 +945,7 @@
           <div>Day Low<b>₹${fmtNum(q.day_low)}</b></div>
           <div>Prev Close<b>₹${fmtNum(q.prev_close)}</b></div>
         </div>
+        ${sxCardActions(data)}
       </div>`;
   }
 
@@ -831,7 +966,7 @@
         <p class="summary">${escapeHtml(a.summary).slice(0, 220)}${a.summary && a.summary.length > 220 ? "…" : ""}</p>
         <div class="card-actions">
           <button class="btn btn-primary analyze-btn" data-idx="${idx}">🧠 Analyze with AI</button>
-          <a class="btn-link" href="${a.link}" target="_blank" rel="noopener noreferrer">Read source →</a>
+          <a class="btn-link" href="${escapeHtml(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Read source →</a>
         </div>
         <div class="ai-block" id="main-ai-block-${idx}"></div>
       </div>
@@ -1169,7 +1304,7 @@
     list.innerHTML = filtered.map((a) => `
       <div class="stock-news-item">
         <div class="snsrc">${escapeHtml(a.source)} · ${timeAgo(a.published)}</div>
-        <a href="${a.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)}</a>
+        <a href="${escapeHtml(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.title)}</a>
       </div>
     `).join("");
   }
@@ -1271,7 +1406,7 @@
         <p class="summary">${escapeHtml(a.summary).slice(0, 220)}${a.summary && a.summary.length > 220 ? "…" : ""}</p>
         <div class="card-actions">
           <button class="btn btn-primary analyze-btn" data-idx="${idx}">🧠 Analyze with AI</button>
-          <a class="btn-link" href="${a.link}" target="_blank" rel="noopener noreferrer">Read source →</a>
+          <a class="btn-link" href="${escapeHtml(safeUrl(a.link))}" target="_blank" rel="noopener noreferrer">Read source →</a>
         </div>
         <div class="ai-block" id="cat-ai-block-${idx}"></div>
       </div>
@@ -1309,6 +1444,831 @@
     }
   }
   headerRefreshBtn.addEventListener("click", manualRefresh);
+
+  // ======================================================================
+  // SignalX v2 — interactive charts, indicators, fundamentals, AI analysis,
+  // stock comparison and portfolio tracker. Everything below is additive and
+  // only runs when one of the new buttons is used.
+  // ======================================================================
+
+  // ---------- Small helpers ----------
+  function sxCardActions(data) {
+    const sym = escapeHtml(data.symbol || ""), nm = escapeHtml(data.company_name || data.symbol || "");
+    return `<div class="sx-card-actions"><button class="btn btn-primary" data-sx-open="${sym}" data-sx-name="${nm}">📊 Charts &amp; Analysis</button><button class="btn sx-btn-ghost" data-sx-compare="${sym}" data-sx-name="${nm}">⚖️ Compare</button></div>`;
+  }
+  function sxCss(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function safeUrl(u) {
+    // Only ever allow http(s) links in href attributes (blocks javascript: / data: URLs).
+    try {
+      const x = new URL(u, window.location.origin);
+      return (x.protocol === "http:" || x.protocol === "https:") ? x.href : "#";
+    } catch (e) { return "#"; }
+  }
+  function hexA(hex, a) {
+    const h = hex.replace("#", "");
+    const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
+  }
+  const sxNum = (v, d = 2) => (v == null || isNaN(v)) ? "—" : Number(v).toLocaleString("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const sxPct = (v) => (v == null || isNaN(v)) ? "—" : `${v > 0 ? "+" : ""}${Number(v).toFixed(2)}%`;
+  const sxPlain = (v, suffix) => (v == null || isNaN(v)) ? "—" : `${sxNum(v)}${suffix || ""}`;
+  function sxCr(n) { // big INR amounts in Indian units
+    if (n == null || isNaN(n)) return "—";
+    const cr = n / 1e7;
+    if (cr >= 1e5) return `₹${(cr / 1e5).toFixed(2)} L Cr`;
+    return `₹${Math.round(cr).toLocaleString("en-IN")} Cr`;
+  }
+  const sxDirClass = (v) => (v == null ? "" : v >= 0 ? "sx-up" : "sx-down");
+
+  async function sxGet(path, params, timeoutMs) {
+    const url = new URL(API_BASE + path, window.location.origin);
+    Object.entries(params || {}).forEach(([k, v]) => url.searchParams.set(k, v));
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), timeoutMs || 30000);
+    try {
+      const res = await fetch(url, { signal: ctl.signal });
+      let data = null;
+      try { data = await res.json(); } catch (e) {}
+      if (!res.ok) throw new Error((data && data.error) || `Request failed (${res.status})`);
+      return data;
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error("This is taking too long — please try again.");
+      throw e;
+    } finally { clearTimeout(timer); }
+  }
+
+  // Chart library is loaded on first use only, so it never slows the normal page load.
+  let sxLibPromise = null;
+  function sxLoadChartLib() {
+    if (window.LightweightCharts) return Promise.resolve(window.LightweightCharts);
+    if (sxLibPromise) return sxLibPromise;
+    const sources = [
+      "https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js",
+      "https://cdn.jsdelivr.net/npm/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js",
+      "/lightweight-charts.standalone.production.js", // optional self-hosted copy
+    ];
+    sxLibPromise = new Promise((resolve, reject) => {
+      let i = 0;
+      const next = () => {
+        if (i >= sources.length) { sxLibPromise = null; reject(new Error("Could not load the chart library.")); return; }
+        const s = document.createElement("script");
+        s.src = sources[i++];
+        s.async = true;
+        s.onload = () => (window.LightweightCharts ? resolve(window.LightweightCharts) : next());
+        s.onerror = () => { s.remove(); next(); };
+        document.head.appendChild(s);
+      };
+      next();
+    });
+    return sxLibPromise;
+  }
+
+  // Stock-name autocomplete used by Compare + Portfolio (same endpoint as the main search box).
+  function sxAttachSuggest(input, box, onPick) {
+    let timer = null;
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      const q = input.value.trim();
+      timer = setTimeout(async () => {
+        if (q.length < 2) { box.classList.remove("open"); box.innerHTML = ""; return; }
+        try {
+          const data = await sxGet("/api/stocks/search", { q }, 8000);
+          const results = data.results || [];
+          if (!results.length) { box.classList.remove("open"); box.innerHTML = ""; return; }
+          box.innerHTML = results.map((r) => `
+            <div class="suggestion-item" data-symbol="${escapeHtml(r.symbol)}" data-name="${escapeHtml(r.name)}">
+              <span class="sname">${escapeHtml(r.name)}</span><span class="ssym">${escapeHtml(r.symbol)}</span>
+            </div>`).join("");
+          box.classList.add("open");
+          box.querySelectorAll(".suggestion-item").forEach((item) => {
+            item.addEventListener("click", () => {
+              box.classList.remove("open"); box.innerHTML = "";
+              onPick(item.dataset.symbol, item.dataset.name);
+            });
+          });
+        } catch (e) { box.classList.remove("open"); }
+      }, 250);
+    });
+    const closeOnOutside = (e) => {
+      if (!document.body.contains(input)) { document.removeEventListener("click", closeOnOutside); return; } // page re-rendered
+      if (!box.contains(e.target) && e.target !== input) box.classList.remove("open");
+    };
+    document.addEventListener("click", closeOnOutside);
+  }
+
+  function sxTimeKey(t) {
+    if (t == null) return null;
+    if (typeof t === "string") return t;
+    if (typeof t === "object" && t.year) return `${t.year}-${String(t.month).padStart(2, "0")}-${String(t.day).padStart(2, "0")}`;
+    return String(t);
+  }
+
+  function sxSyncFabs() { document.body.classList.toggle("sx-open", !!document.querySelector(".sx-page.open")); }
+  function sxOpenPage(id) { el(id).classList.add("open"); el(id).querySelector(".category-page-body").scrollTop = 0; sxSyncFabs(); }
+  function sxClosePage(id) { el(id).classList.remove("open"); sxSyncFabs(); }
+
+  // ======================================================================
+  // 1) Stock analysis page: candlestick chart + indicators + fundamentals + AI
+  // ======================================================================
+  const sxA = {
+    symbol: "", name: "", range: "6m",
+    overlays: { sma20: false, sma50: true, sma200: false, ema20: true, ema50: false },
+    showRsi: true, showMacd: true,
+    data: null, charts: [], token: 0,
+  };
+  const SX_OVERLAY_META = {
+    sma20: { label: "SMA 20", css: "--blue-chip" },
+    sma50: { label: "SMA 50", css: "--amber" },
+    sma200: { label: "SMA 200", css: "--purple" },
+    ema20: { label: "EMA 20", css: "--orange" },
+    ema50: { label: "EMA 50", css: "--text-dim" },
+  };
+  const SX_RANGES = [["1m", "1M"], ["3m", "3M"], ["6m", "6M"], ["1y", "1Y"], ["5y", "5Y"]];
+
+  function sxDestroyCharts() {
+    sxA.charts.forEach((c) => { try { c.remove(); } catch (e) {} });
+    sxA.charts = [];
+  }
+
+  function openAnalysis(symbol, name) {
+    toggleStockPanel(false);
+    sxA.symbol = String(symbol || "").toUpperCase();
+    sxA.name = name || sxA.symbol;
+    sxA.data = null;
+    el("sxAnalysisTitle").textContent = sxA.name;
+    sxOpenPage("sxAnalysisPage");
+    renderAnalysisShell();
+    loadAnalysisHistory();
+    loadFundamentals();
+  }
+
+  function renderAnalysisShell() {
+    sxDestroyCharts();
+    const body = el("sxAnalysisBody");
+    body.innerHTML = `
+      <div id="sxPriceCard"><div class="stock-card"><div class="stock-card-head"><div><h3>${escapeHtml(sxA.name)}</h3><span class="sym">${escapeHtml(sxA.symbol)}</span></div></div><div class="ai-loading"><span class="spinner"></span> Loading price…</div></div></div>
+
+      <div class="sx-row" id="sxRangeRow">
+        ${SX_RANGES.map(([k, l]) => `<button class="stock-news-tab ${k === sxA.range ? "active" : ""}" data-range="${k}">${l}</button>`).join("")}
+      </div>
+      <div class="sx-row" id="sxIndRow">
+        ${Object.entries(SX_OVERLAY_META).map(([k, m]) => `<button class="stock-news-tab ${sxA.overlays[k] ? "active" : ""}" data-ov="${k}"><span class="sx-dot" style="background:${sxCss(m.css)}"></span>${m.label}</button>`).join("")}
+        <button class="stock-news-tab ${sxA.showRsi ? "active" : ""}" data-pane="rsi">RSI</button>
+        <button class="stock-news-tab ${sxA.showMacd ? "active" : ""}" data-pane="macd">MACD</button>
+      </div>
+
+      <div class="sx-chart-wrap">
+        <div class="sx-legend" id="sxLegend"></div>
+        <div id="sxMainChart" class="sx-chart sx-h-main"></div>
+        <div class="sx-chart-msg" id="sxChartMsg"><span class="spinner"></span>&nbsp; Loading chart…</div>
+      </div>
+      <div class="sx-chart-wrap" id="sxRsiWrap" style="display:${sxA.showRsi ? "block" : "none"}">
+        <div class="sx-pane-label" id="sxRsiLabel">RSI (14)</div>
+        <div id="sxRsiChart" class="sx-chart sx-h-sub"></div>
+      </div>
+      <div class="sx-chart-wrap" id="sxMacdWrap" style="display:${sxA.showMacd ? "block" : "none"}">
+        <div class="sx-pane-label" id="sxMacdLabel">MACD (12, 26, 9)</div>
+        <div id="sxMacdChart" class="sx-chart sx-h-macd"></div>
+      </div>
+      <div class="sx-note">Drag to pan, scroll or pinch to zoom, hover (or touch) for exact values.</div>
+
+      <div id="sxTech"></div>
+
+      <div class="section-title" style="margin-top:6px;">Fundamentals</div>
+      <div id="sxFund"><div class="ai-loading"><span class="spinner"></span> Loading fundamentals…</div></div>
+
+      <div class="section-title" style="margin-top:6px;">AI stock analysis</div>
+      <div id="sxAI">
+        <div class="sx-note" style="margin-top:0;">Combines this stock's price action, indicators, fundamentals and related news into a plain-language view.</div>
+        <button class="btn btn-primary" id="sxAIBtn">🧠 Generate AI analysis</button>
+      </div>
+
+      <div class="sx-btn-row">
+        <button class="btn btn-primary" id="sxAddPfBtn">💼 Add to portfolio</button>
+        <button class="btn sx-btn-ghost" id="sxCmpThisBtn">⚖️ Compare with others</button>
+      </div>
+      <div class="ai-disclaimer" style="text-align:center;">Charts and ratios are for information only and are not investment advice.</div>
+    `;
+
+    el("sxRangeRow").querySelectorAll("[data-range]").forEach((b) => b.addEventListener("click", () => {
+      if (sxA.range === b.dataset.range) return;
+      sxA.range = b.dataset.range;
+      el("sxRangeRow").querySelectorAll("[data-range]").forEach((x) => x.classList.toggle("active", x === b));
+      loadAnalysisHistory();
+    }));
+    el("sxIndRow").querySelectorAll("[data-ov]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.ov;
+      sxA.overlays[k] = !sxA.overlays[k];
+      b.classList.toggle("active", sxA.overlays[k]);
+      drawCharts();
+    }));
+    el("sxIndRow").querySelectorAll("[data-pane]").forEach((b) => b.addEventListener("click", () => {
+      const isRsi = b.dataset.pane === "rsi";
+      if (isRsi) sxA.showRsi = !sxA.showRsi; else sxA.showMacd = !sxA.showMacd;
+      b.classList.toggle("active", isRsi ? sxA.showRsi : sxA.showMacd);
+      el(isRsi ? "sxRsiWrap" : "sxMacdWrap").style.display = (isRsi ? sxA.showRsi : sxA.showMacd) ? "block" : "none";
+      drawCharts();
+    }));
+    el("sxAIBtn").addEventListener("click", loadAIAnalysis);
+    el("sxAddPfBtn").addEventListener("click", () => openPortfolio({ symbol: sxA.symbol, name: sxA.name }));
+    el("sxCmpThisBtn").addEventListener("click", () => openCompare({ symbol: sxA.symbol, name: sxA.name }));
+  }
+
+  async function loadAnalysisHistory() {
+    const token = ++sxA.token;
+    const msg = el("sxChartMsg");
+    if (msg) { msg.style.display = "flex"; msg.innerHTML = '<span class="spinner"></span>&nbsp; Loading chart…'; }
+    try {
+      const [data, LW] = await Promise.all([
+        sxGet("/api/stock/history", { symbol: sxA.symbol, range: sxA.range }),
+        sxLoadChartLib(),
+      ]);
+      if (token !== sxA.token) return; // user changed range / closed the page meanwhile
+      sxA.data = data;
+      el("sxPriceCard").innerHTML = renderAnalysisPriceCard(data);
+      el("sxTech").innerHTML = renderTechnicalSummary(data.summary || {});
+      drawCharts(LW);
+      el("sxChartMsg").style.display = "none";
+    } catch (e) {
+      if (token !== sxA.token) return;
+      el("sxChartMsg").style.display = "flex";
+      el("sxChartMsg").innerHTML = `⚠️ ${escapeHtml(e.message || "Could not load the chart.")}`;
+      el("sxPriceCard").innerHTML = `<div class="stock-card"><div class="stock-card-head"><div><h3>${escapeHtml(sxA.name)}</h3><span class="sym">${escapeHtml(sxA.symbol)}</span></div></div><div class="stock-unavailable">Price data is unavailable right now.</div></div>`;
+    }
+  }
+
+  function renderAnalysisPriceCard(data) {
+    const s = data.summary || {};
+    if (s.price == null) return "";
+    const up = (s.pct_change || 0) >= 0;
+    return `
+      <div class="stock-card">
+        <div class="stock-card-head"><div><h3>${escapeHtml(sxA.name)}</h3><span class="sym">${escapeHtml(sxA.symbol)} · Last close</span></div></div>
+        <div class="stock-price">₹${sxNum(s.price)}</div>
+        <div class="stock-change ${up ? "up" : "down"}">${up ? "+" : ""}${sxNum(s.change)} (${sxPct(s.pct_change)}) ${up ? "▲" : "▼"}</div>
+        <div class="stock-meta-row">
+          <div>52W High<b>₹${sxNum(s.week52_high)}</b></div>
+          <div>52W Low<b>₹${sxNum(s.week52_low)}</b></div>
+          <div>From High<b>${sxPct(s.pct_from_52w_high)}</b></div>
+        </div>
+        ${data.stale ? '<div class="stock-unavailable" style="margin-top:8px;">Showing the last saved data — live refresh is temporarily unavailable.</div>' : ""}
+      </div>`;
+  }
+
+  function renderTechnicalSummary(s) {
+    if (!s.signals || !s.signals.length) return "";
+    const impact = (b) => b === "bullish" ? "UP" : b === "bearish" ? "DOWN" : "NEUTRAL";
+    const biasIcon = s.bias === "Bullish" ? "▲" : s.bias === "Bearish" ? "▼" : "◆";
+    return `
+      <div class="section-title">Technical read</div>
+      <span class="sentiment-pill sentiment-${s.bias}">${biasIcon} ${escapeHtml(s.bias)} technical bias</span>
+      <div class="chip-row">
+        <span class="impact-chip impact-NEUTRAL">Trend: ${escapeHtml(s.trend)}</span>
+        <span class="impact-chip impact-NEUTRAL">RSI ${sxPlain(s.rsi14)}</span>
+        <span class="impact-chip impact-NEUTRAL">MACD ${sxPlain(s.macd)}</span>
+      </div>
+      <table class="stock-table">
+        <thead><tr><th>Signal</th><th>Reading</th><th>View</th></tr></thead>
+        <tbody>
+          ${s.signals.map((g) => `
+            <tr>
+              <td class="ticker">${escapeHtml(g.name)}<div class="sx-note" style="margin:1px 0 0;">${escapeHtml(g.detail)}</div></td>
+              <td>${escapeHtml(g.state)}</td>
+              <td><span class="impact-chip impact-${impact(g.bias)}">${g.bias === "bullish" ? "↑ Bullish" : g.bias === "bearish" ? "↓ Bearish" : "→ Neutral"}</span></td>
+            </tr>`).join("")}
+        </tbody>
+      </table>
+      <div class="sx-note">Computed from daily closing prices: SMA/EMA = simple/exponential moving averages, RSI = Wilder 14-day, MACD = 12-26-9. Indicators describe past price behaviour; they do not predict the future.</div>`;
+  }
+
+  function drawCharts(LWarg) {
+    const LW = LWarg || window.LightweightCharts;
+    const data = sxA.data;
+    if (!LW || !data || !data.candles || !data.candles.length) return;
+    sxDestroyCharts();
+
+    const green = sxCss("--green"), red = sxCss("--red");
+    const textDim = sxCss("--text-dim"), border = sxCss("--border"), card = sxCss("--card");
+    const base = () => ({
+      autoSize: true,
+      layout: { background: { type: LW.ColorType.Solid, color: card }, textColor: textDim, fontSize: 11 },
+      grid: { vertLines: { color: border }, horzLines: { color: border } },
+      rightPriceScale: { borderColor: border },
+      timeScale: { borderColor: border, timeVisible: false, rightOffset: 4 },
+      crosshair: { mode: LW.CrosshairMode.Normal },
+      localization: { locale: "en-IN" },
+    });
+
+    // ----- main: candles + volume + overlays -----
+    const main = LW.createChart(el("sxMainChart"), base());
+    sxA.charts.push(main);
+    const candles = main.addCandlestickSeries({
+      upColor: green, downColor: red, wickUpColor: green, wickDownColor: red, borderVisible: false,
+    });
+    candles.setData(data.candles.map((c) => ({ time: c.time, open: c.open, high: c.high, low: c.low, close: c.close })));
+    candles.priceScale().applyOptions({ scaleMargins: { top: 0.2, bottom: 0.25 } });
+
+    const vol = main.addHistogramSeries({ priceFormat: { type: "volume" }, priceScaleId: "sxvol", lastValueVisible: false, priceLineVisible: false });
+    vol.priceScale().applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+    vol.setData(data.candles.map((c) => ({ time: c.time, value: c.volume, color: hexA(c.close >= c.open ? green : red, 0.35) })));
+
+    const overlaySeries = {};
+    Object.keys(SX_OVERLAY_META).forEach((k) => {
+      if (!sxA.overlays[k] || !(data.indicators[k] || []).length) return;
+      const s = main.addLineSeries({
+        color: sxCss(SX_OVERLAY_META[k].css), lineWidth: 1, priceLineVisible: false,
+        lastValueVisible: false, crosshairMarkerVisible: false,
+      });
+      s.setData(data.indicators[k]);
+      overlaySeries[k] = s;
+    });
+
+    // ----- RSI pane -----
+    let rsiChart = null, rsiSeries = null;
+    if (sxA.showRsi && (data.indicators.rsi || []).length) {
+      rsiChart = LW.createChart(el("sxRsiChart"), base());
+      sxA.charts.push(rsiChart);
+      rsiSeries = rsiChart.addLineSeries({
+        color: sxCss("--purple"), lineWidth: 2, priceLineVisible: false, lastValueVisible: true,
+        autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } }),
+      });
+      rsiSeries.setData(data.indicators.rsi);
+      [[70, red], [30, green]].forEach(([price, color]) => rsiSeries.createPriceLine({
+        price, color: hexA(color, 0.7), lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title: "",
+      }));
+    }
+
+    // ----- MACD pane -----
+    let macdChart = null, macdLine = null, macdSig = null, macdHist = null;
+    if (sxA.showMacd && (data.indicators.macd || []).length) {
+      macdChart = LW.createChart(el("sxMacdChart"), base());
+      sxA.charts.push(macdChart);
+      macdHist = macdChart.addHistogramSeries({ priceLineVisible: false, lastValueVisible: false });
+      macdHist.setData((data.indicators.macd_hist || []).map((p) => ({ time: p.time, value: p.value, color: hexA(p.value >= 0 ? green : red, 0.55) })));
+      macdLine = macdChart.addLineSeries({ color: sxCss("--blue-chip"), lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
+      macdLine.setData(data.indicators.macd);
+      macdSig = macdChart.addLineSeries({ color: sxCss("--amber"), lineWidth: 2, priceLineVisible: false, lastValueVisible: false });
+      macdSig.setData(data.indicators.macd_signal || []);
+    }
+
+    // ----- keep time axes in sync (pan/zoom one, all follow) -----
+    const all = sxA.charts.slice();
+    let syncing = false;
+    all.forEach((src) => src.timeScale().subscribeVisibleTimeRangeChange((range) => {
+      if (syncing || !range) return;
+      syncing = true;
+      all.forEach((dst) => { if (dst !== src) { try { dst.timeScale().setVisibleRange(range); } catch (e) {} } });
+      syncing = false;
+    }));
+    main.timeScale().fitContent();
+
+    // ----- legends (follow the crosshair; show the last bar otherwise) -----
+    const byTime = {};
+    const index = (name, arr) => (arr || []).forEach((p) => { (byTime[p.time] = byTime[p.time] || {})[name] = p.value; });
+    ["rsi", "macd", "macd_signal", "macd_hist", ...Object.keys(SX_OVERLAY_META)].forEach((k) => index(k, data.indicators[k]));
+    const candleByTime = {};
+    data.candles.forEach((c) => { candleByTime[c.time] = c; });
+    const lastTime = data.candles[data.candles.length - 1].time;
+
+    function paintLegends(t) {
+      const c = candleByTime[t]; if (!c) return;
+      const v = byTime[t] || {};
+      const up = c.close >= c.open;
+      el("sxLegend").innerHTML =
+        `<span class="sx-lg"><b>${escapeHtml(t)}</b></span>` +
+        `<span class="sx-lg">O <b>${sxNum(c.open)}</b></span><span class="sx-lg">H <b>${sxNum(c.high)}</b></span>` +
+        `<span class="sx-lg">L <b>${sxNum(c.low)}</b></span><span class="sx-lg">C <b class="${up ? "sx-up" : "sx-down"}">${sxNum(c.close)}</b></span>` +
+        `<span class="sx-lg">Vol <b>${Number(c.volume).toLocaleString("en-IN")}</b></span><br/>` +
+        Object.keys(overlaySeries).map((k) => `<span class="sx-lg" style="color:${sxCss(SX_OVERLAY_META[k].css)}">${SX_OVERLAY_META[k].label} <b>${v[k] != null ? sxNum(v[k]) : "—"}</b></span>`).join("");
+      if (rsiChart) el("sxRsiLabel").innerHTML = `RSI (14) <b>${v.rsi != null ? v.rsi.toFixed(1) : "—"}</b>`;
+      if (macdChart) el("sxMacdLabel").innerHTML = `MACD (12, 26, 9) &nbsp;<span style="color:${sxCss("--blue-chip")}">MACD <b>${v.macd != null ? v.macd.toFixed(2) : "—"}</b></span> &nbsp;<span style="color:${sxCss("--amber")}">Signal <b>${v.macd_signal != null ? v.macd_signal.toFixed(2) : "—"}</b></span> &nbsp;Hist <b>${v.macd_hist != null ? v.macd_hist.toFixed(2) : "—"}</b>`;
+    }
+    paintLegends(lastTime);
+    main.subscribeCrosshairMove((param) => {
+      const t = param && param.time ? param.time : null;
+      const key = sxTimeKey(t);
+      paintLegends(key && candleByTime[key] ? key : lastTime);
+      // mirror the crosshair onto the other panes
+      const v = key ? byTime[key] : null;
+      if (rsiChart && rsiSeries) { if (v && v.rsi != null) rsiChart.setCrosshairPosition(v.rsi, t, rsiSeries); else rsiChart.clearCrosshairPosition(); }
+      if (macdChart && macdLine) { if (v && v.macd != null) macdChart.setCrosshairPosition(v.macd, t, macdLine); else macdChart.clearCrosshairPosition(); }
+    });
+  }
+
+  // ---------- Fundamentals ----------
+  const SX_FUND_ROWS = [
+    // [label, key, formatter, flagKey, hint]
+    ["Market Cap", "market_cap", sxCr, null, ""],
+    ["P/E (TTM)", "pe", (v) => sxPlain(v, "x"), null, "Price ÷ earnings"],
+    ["Forward P/E", "forward_pe", (v) => sxPlain(v, "x"), null, ""],
+    ["P/B", "pb", (v) => sxPlain(v, "x"), null, "Price ÷ book value"],
+    ["ROE", "roe", (v) => sxPlain(v, "%"), "roe", "Return on equity"],
+    ["ROCE", "roce", (v) => sxPlain(v, "%"), "roce", "Return on capital employed"],
+    ["ROA", "roa", (v) => sxPlain(v, "%"), null, "Return on assets"],
+    ["Debt / Equity", "debt_to_equity", (v) => sxPlain(v, "x"), "debt_to_equity", "Lower = less leverage"],
+    ["Current Ratio", "current_ratio", (v) => sxPlain(v, "x"), "current_ratio", "Short-term liquidity"],
+    ["Profit Margin", "profit_margin", (v) => sxPlain(v, "%"), "profit_margin", ""],
+    ["Operating Margin", "operating_margin", (v) => sxPlain(v, "%"), null, ""],
+    ["Revenue Growth", "revenue_growth", (v) => sxPct(v), null, "Year on year"],
+    ["Earnings Growth", "earnings_growth", (v) => sxPct(v), null, "Year on year"],
+    ["EPS (TTM)", "eps", (v) => v == null ? "—" : "₹" + sxNum(v), null, ""],
+    ["Book Value", "book_value", (v) => v == null ? "—" : "₹" + sxNum(v), null, "Per share"],
+    ["Dividend Yield", "dividend_yield", (v) => sxPlain(v, "%"), null, ""],
+    ["P/S", "ps", (v) => sxPlain(v, "x"), null, "Price ÷ sales"],
+    ["PEG", "peg", (v) => sxPlain(v), null, "P/E ÷ growth"],
+    ["Beta", "beta", (v) => sxPlain(v), null, "Volatility vs market"],
+  ];
+
+  async function loadFundamentals() {
+    const sym = sxA.symbol;
+    const box = el("sxFund");
+    try {
+      const f = await sxGet("/api/stock/fundamentals", { symbol: sym }, 25000);
+      if (sym !== sxA.symbol || !el("sxFund")) return;
+      const present = SX_FUND_ROWS.filter((r) => f[r[1]] != null).length;
+      el("sxFund").innerHTML = `
+        ${f.sector ? `<div class="sx-sub">${escapeHtml(f.sector)}${f.industry ? " · " + escapeHtml(f.industry) : ""}</div>` : ""}
+        <div class="sx-grid">
+          ${SX_FUND_ROWS.map(([label, key, fmt, flagKey, hint]) => {
+            const flag = flagKey && f.flags ? f.flags[flagKey] : null;
+            return `<div class="sx-metric"><div class="k">${label}</div><div class="v ${flag || ""}">${fmt(f[key])}</div>${hint ? `<div class="s">${hint}</div>` : ""}</div>`;
+          }).join("")}
+        </div>
+        <div class="sx-note">Green / amber / red is a rough guide (e.g. ROE and ROCE above 15% is generally healthy; debt-to-equity below 0.5 is conservative).
+        ${f.is_financial ? "Debt-to-equity and current ratio are not meaningful for banks and NBFCs. " : ""}
+        ROCE is calculated as EBIT ÷ (total assets − current liabilities) from the latest annual statements, and shows “—” when a company doesn't report them.
+        ${present < 6 ? "Only limited fundamental data is available for this stock." : ""}</div>`;
+    } catch (e) {
+      if (box && el("sxFund")) el("sxFund").innerHTML = `<div class="stock-unavailable">Fundamental data isn't available for this stock right now.</div>`;
+    }
+  }
+
+  // ---------- Improved AI analysis ----------
+  async function loadAIAnalysis() {
+    const sym = sxA.symbol;
+    const box = el("sxAI");
+    box.innerHTML = `<div class="ai-loading"><span class="spinner"></span> Analysing price action, fundamentals and news with Gemini AI…</div>`;
+    try {
+      const a = await sxGet("/api/stock/ai-analysis", { symbol: sym, name: sxA.name, language: currentLang }, 60000);
+      if (sym !== sxA.symbol || !el("sxAI")) return;
+      el("sxAI").innerHTML = renderStockAI(a);
+    } catch (e) {
+      if (!el("sxAI")) return;
+      el("sxAI").innerHTML = `<div class="ai-error">⚠️ ${escapeHtml(e.message || "AI analysis failed.")}</div><button class="btn btn-primary" id="sxAIRetry" style="margin-top:10px;">Try again</button>`;
+      el("sxAIRetry").addEventListener("click", loadAIAnalysis);
+    }
+  }
+
+  function renderStockAI(a) {
+    const v = ["Bullish", "Bearish", "Neutral"].includes(a.verdict) ? a.verdict : "Neutral";
+    const icon = v === "Bullish" ? "▲" : v === "Bearish" ? "▼" : "◆";
+    const list = (items) => (items || []).length ? `<ul class="risk-list">${items.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "";
+    const section = (title, inner) => inner ? `<div class="prediction-section"><h4>${title}</h4>${inner}</div>` : "";
+    const used = a.used || {};
+    return `
+      <div class="sx-ai-card">
+        <span class="sentiment-pill sentiment-${v}">${icon} ${v}</span>
+        <div class="sx-ai-kv">Confidence: <b>${escapeHtml(a.confidence || "—")}</b>${a.time_horizon ? ` · Horizon: <b>${escapeHtml(a.time_horizon)}</b>` : ""}</div>
+        <div class="ai-summary">${escapeHtml(a.summary || "")}</div>
+        ${section("Technical view", a.technical_view ? `<p class="sx-ai-text">${escapeHtml(a.technical_view)}</p>` : "")}
+        ${section("Fundamental view", a.fundamental_view ? `<p class="sx-ai-text">${escapeHtml(a.fundamental_view)}</p>` : "")}
+        ${section("News impact", a.news_view ? `<p class="sx-ai-text">${escapeHtml(a.news_view)}</p>` : "")}
+        ${(a.strengths || []).length ? section("Strengths", list(a.strengths)) : ""}
+        ${(a.risks || []).length ? section("Risks", list(a.risks)) : ""}
+        ${a.levels && (a.levels.support !== "n/a" || a.levels.resistance !== "n/a") ? section("Key levels", `<div class="chip-row"><span class="impact-chip impact-UP">Support ${escapeHtml(a.levels.support)}</span><span class="impact-chip impact-DOWN">Resistance ${escapeHtml(a.levels.resistance)}</span></div>`) : ""}
+        ${(a.watch_next || []).length ? section("What to watch", list(a.watch_next)) : ""}
+        <div class="sx-note" style="margin-bottom:6px;">Based on: ${used.technicals ? "price indicators" : "no price data"}, ${used.fundamentals ? "fundamentals" : "no fundamentals"}, ${used.headlines || 0} related headline${used.headlines === 1 ? "" : "s"}.</div>
+        <div class="ai-disclaimer">${escapeHtml(a.disclaimer || "Educational analysis only — not investment advice.")}</div>
+      </div>`;
+  }
+
+  el("sxAnalysisBack").addEventListener("click", () => { sxA.token++; sxDestroyCharts(); sxClosePage("sxAnalysisPage"); });
+
+  // ======================================================================
+  // 2) Compare stocks
+  // ======================================================================
+  const sxC = { picks: [], range: "1y", chart: null, token: 0 };
+  const SX_CMP_COLORS = ["--blue-chip", "--amber", "--purple", "--green"];
+  const SX_CMP_ROWS = [
+    // [label, getter, formatter, best: "high" | "low" | null]
+    ["Price", (s) => s.price, (v) => v == null ? "—" : "₹" + sxNum(v), null],
+    ["Today", (s) => s.pct_change, sxPct, null],
+    ["1M return", (s) => s.returns["1m"], sxPct, "high"],
+    ["3M return", (s) => s.returns["3m"], sxPct, "high"],
+    ["6M return", (s) => s.returns["6m"], sxPct, "high"],
+    ["1Y return", (s) => s.returns["1y"], sxPct, "high"],
+    ["Trend", (s) => s.technical && s.technical.trend, (v) => v || "—", null],
+    ["RSI (14)", (s) => s.technical && s.technical.rsi14, (v) => sxPlain(v), null],
+    ["From 52W high", (s) => s.technical && s.technical.pct_from_52w_high, sxPct, "high"],
+    ["Market cap", (s) => s.fundamentals && s.fundamentals.market_cap, sxCr, null],
+    ["P/E (TTM)", (s) => s.fundamentals && s.fundamentals.pe, (v) => sxPlain(v, "x"), "low"],
+    ["P/B", (s) => s.fundamentals && s.fundamentals.pb, (v) => sxPlain(v, "x"), "low"],
+    ["ROE", (s) => s.fundamentals && s.fundamentals.roe, (v) => sxPlain(v, "%"), "high"],
+    ["ROCE", (s) => s.fundamentals && s.fundamentals.roce, (v) => sxPlain(v, "%"), "high"],
+    ["Debt / Equity", (s) => s.fundamentals && s.fundamentals.debt_to_equity, (v) => sxPlain(v, "x"), "low"],
+    ["Profit margin", (s) => s.fundamentals && s.fundamentals.profit_margin, (v) => sxPlain(v, "%"), "high"],
+    ["Revenue growth", (s) => s.fundamentals && s.fundamentals.revenue_growth, sxPct, "high"],
+    ["Dividend yield", (s) => s.fundamentals && s.fundamentals.dividend_yield, (v) => sxPlain(v, "%"), "high"],
+  ];
+
+  function openCompare(addPick) {
+    toggleStockPanel(false);
+    if (!el("sxCmpInput")) renderCompareShell();
+    if (addPick) sxCmpAdd(addPick.symbol, addPick.name);
+    sxOpenPage("sxComparePage");
+  }
+
+  function renderCompareShell() {
+    el("sxCompareBody").innerHTML = `
+      <div class="sx-sub">Pick 2–4 stocks to see returns, valuation, profitability and technicals side by side.</div>
+      <div class="sx-suggest-wrap">
+        <input class="sx-input" id="sxCmpInput" type="text" placeholder="Search a stock to add…" autocomplete="off" />
+        <div class="search-suggestions" id="sxCmpSug"></div>
+      </div>
+      <div class="sx-row" id="sxCmpChips"></div>
+      <div class="sx-btn-row" style="margin-top:0;">
+        <button class="btn btn-primary" id="sxCmpGo">⚖️ Compare</button>
+        <button class="btn sx-btn-ghost" id="sxCmpClear">Clear</button>
+      </div>
+      <div id="sxCmpResult"></div>`;
+    sxAttachSuggest(el("sxCmpInput"), el("sxCmpSug"), (sym, name) => { el("sxCmpInput").value = ""; sxCmpAdd(sym, name); });
+    el("sxCmpGo").addEventListener("click", runCompare);
+    el("sxCmpClear").addEventListener("click", () => { sxC.picks = []; sxC.token++; sxDestroyCmpChart(); renderCmpChips(); el("sxCmpResult").innerHTML = ""; });
+    renderCmpChips();
+  }
+
+  function sxCmpAdd(symbol, name) {
+    symbol = String(symbol || "").toUpperCase();
+    if (!symbol || sxC.picks.some((p) => p.symbol === symbol)) return;
+    if (sxC.picks.length >= 4) { alert("You can compare up to 4 stocks at a time."); return; }
+    sxC.picks.push({ symbol, name: name || symbol });
+    renderCmpChips();
+  }
+
+  function renderCmpChips() {
+    const box = el("sxCmpChips"); if (!box) return;
+    box.innerHTML = sxC.picks.length
+      ? sxC.picks.map((p, i) => `<span class="sx-chip"><span class="sx-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${sxCss(SX_CMP_COLORS[i])}"></span>${escapeHtml(p.name)}<button data-rm="${escapeHtml(p.symbol)}" aria-label="Remove">✕</button></span>`).join("")
+      : `<span class="sx-note" style="margin:0;">No stocks picked yet.</span>`;
+    box.querySelectorAll("[data-rm]").forEach((b) => b.addEventListener("click", () => {
+      sxC.picks = sxC.picks.filter((p) => p.symbol !== b.dataset.rm);
+      renderCmpChips();
+    }));
+  }
+
+  function sxDestroyCmpChart() { if (sxC.chart) { try { sxC.chart.remove(); } catch (e) {} sxC.chart = null; } }
+
+  async function runCompare() {
+    const res = el("sxCmpResult");
+    if (sxC.picks.length < 2) { res.innerHTML = `<div class="ai-error">Pick at least 2 stocks first.</div>`; return; }
+    const token = ++sxC.token;
+    sxDestroyCmpChart();
+    res.innerHTML = `<div class="ai-loading"><span class="spinner"></span> Comparing…</div>`;
+    try {
+      const [data, LW] = await Promise.all([
+        sxGet("/api/compare", { symbols: sxC.picks.map((p) => p.symbol).join(","), range: sxC.range }, 60000),
+        sxLoadChartLib().catch(() => null),
+      ]);
+      if (token !== sxC.token) return;
+      renderCompareResult(data, LW);
+    } catch (e) {
+      if (token !== sxC.token) return;
+      res.innerHTML = `<div class="ai-error">⚠️ ${escapeHtml(e.message || "Comparison failed.")}</div>`;
+    }
+  }
+
+  function renderCompareResult(data, LW) {
+    const stocks = data.stocks || [];
+    const errs = Object.keys(data.errors || {});
+    const nameOf = (s) => (s.name || s.symbol).replace(/\s+(Limited|Ltd\.?)$/i, "");
+    const rowsHtml = SX_CMP_ROWS.map(([label, get, fmt, best]) => {
+      const vals = stocks.map((s) => { try { return get(s); } catch (e) { return null; } });
+      let bestVal = null;
+      if (best) {
+        const nums = vals.filter((v) => typeof v === "number" && isFinite(v));
+        if (nums.length >= 2) bestVal = best === "high" ? Math.max(...nums) : Math.min(...nums);
+      }
+      return `<tr><td>${label}</td>${vals.map((v) => `<td class="${bestVal !== null && v === bestVal ? "best" : ""}">${escapeHtml(String(fmt(v)))}</td>`).join("")}</tr>`;
+    }).join("");
+
+    el("sxCmpResult").innerHTML = `
+      ${errs.length ? `<div class="ai-error" style="margin-bottom:10px;">Couldn't load: ${errs.map(escapeHtml).join(", ")}</div>` : ""}
+      <div class="section-title">Performance (rebased to 100)</div>
+      <div class="sx-row" id="sxCmpRange">
+        ${[["1m", "1M"], ["3m", "3M"], ["6m", "6M"], ["1y", "1Y"]].map(([k, l]) => `<button class="stock-news-tab ${k === sxC.range ? "active" : ""}" data-r="${k}">${l}</button>`).join("")}
+      </div>
+      <div class="sx-chart-wrap">
+        <div class="sx-legend" id="sxCmpLegend"></div>
+        <div id="sxCmpChart" class="sx-chart sx-h-main"></div>
+        ${LW ? "" : `<div class="sx-chart-msg">⚠️ Chart library could not be loaded.</div>`}
+      </div>
+      <div class="section-title">Side by side</div>
+      <div class="sx-scroll"><table class="sx-table">
+        <thead><tr><th></th>${stocks.map((s, i) => `<th style="color:${sxCss(SX_CMP_COLORS[sxC.picks.findIndex((p) => p.symbol === s.symbol)] || SX_CMP_COLORS[i])}">${escapeHtml(nameOf(s))}</th>`).join("")}</tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table></div>
+      <div class="sx-note">Green marks the more favourable value on each row (higher returns, ROE, ROCE and margins; lower P/E, P/B and debt). Valuation ratios are only comparable between companies in the same sector, and “—” means the data isn't available. Not investment advice.</div>`;
+
+    el("sxCmpRange").querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => { sxC.range = b.dataset.r; runCompare(); }));
+    if (!LW) return;
+
+    const border = sxCss("--border"), card = sxCss("--card");
+    const chart = LW.createChart(el("sxCmpChart"), {
+      autoSize: true,
+      layout: { background: { type: LW.ColorType.Solid, color: card }, textColor: sxCss("--text-dim"), fontSize: 11 },
+      grid: { vertLines: { color: border }, horzLines: { color: border } },
+      rightPriceScale: { borderColor: border },
+      timeScale: { borderColor: border, timeVisible: false },
+      crosshair: { mode: LW.CrosshairMode.Normal },
+    });
+    sxC.chart = chart;
+    const series = stocks.map((s, i) => {
+      const color = sxCss(SX_CMP_COLORS[sxC.picks.findIndex((p) => p.symbol === s.symbol)] || SX_CMP_COLORS[i]);
+      const ls = chart.addLineSeries({ color, lineWidth: 2, priceLineVisible: false, lastValueVisible: true });
+      ls.setData(s.perf || []);
+      if (i === 0) ls.createPriceLine({ price: 100, color: border, lineStyle: 2, lineWidth: 1, axisLabelVisible: false, title: "" });
+      return { ls, s, color };
+    });
+    chart.timeScale().fitContent();
+    const legend = (param) => {
+      el("sxCmpLegend").innerHTML = series.map(({ ls, s, color }) => {
+        const pt = param && param.seriesData ? param.seriesData.get(ls) : null;
+        const last = (s.perf || [])[(s.perf || []).length - 1];
+        const val = pt && pt.value != null ? pt.value : last ? last.value : null;
+        return `<span class="sx-lg" style="color:${color}">${escapeHtml(nameOf(s))} <b>${val != null ? val.toFixed(1) : "—"}</b></span>`;
+      }).join("");
+    };
+    legend(null);
+    chart.subscribeCrosshairMove(legend);
+  }
+
+  el("sxCompareBtn").addEventListener("click", () => openCompare());
+  el("sxCompareBack").addEventListener("click", () => { sxC.token++; sxDestroyCmpChart(); sxClosePage("sxComparePage"); });
+
+  // ======================================================================
+  // 3) Portfolio tracker (holdings are stored only in this browser)
+  // ======================================================================
+  const PF_KEY = "sx_portfolio_v1";
+  const PF_COLORS = ["--blue-chip", "--amber", "--purple", "--green", "--orange", "--red"];
+  let pfMemory = null; // used if localStorage is blocked (private mode etc.)
+  let pfQuotes = {};
+  let pfPick = null;
+
+  function pfValid(h) {
+    return h && typeof h.symbol === "string" && /^[A-Za-z0-9&\-._^]{1,25}$/.test(h.symbol) &&
+      isFinite(h.qty) && h.qty > 0 && isFinite(h.buy) && h.buy > 0;
+  }
+  function pfLoad() {
+    if (pfMemory) return pfMemory;
+    try {
+      const v = JSON.parse(localStorage.getItem(PF_KEY) || "[]");
+      return Array.isArray(v) ? v.filter(pfValid) : [];
+    } catch (e) { return []; }
+  }
+  function pfSave(list) {
+    pfMemory = list;
+    try { localStorage.setItem(PF_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function openPortfolio(addPick) {
+    toggleStockPanel(false);
+    pfPick = addPick ? { symbol: String(addPick.symbol).toUpperCase(), name: addPick.name } : null;
+    renderPortfolio();
+    sxOpenPage("sxPortfolioPage");
+    refreshPortfolioPrices();
+    if (addPick) setTimeout(() => { const q = el("sxPfQty"); if (q) q.focus(); }, 150);
+  }
+
+  async function refreshPortfolioPrices() {
+    const list = pfLoad();
+    if (!list.length) return;
+    const btn = el("sxPortfolioRefresh");
+    btn.classList.add("spinning");
+    try {
+      const res = await fetch(`${API_BASE}/api/portfolio/quotes`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ symbols: list.map((h) => h.symbol) }),
+      });
+      const data = await res.json();
+      if (res.ok && data.quotes) { pfQuotes = data.quotes; renderPortfolio(true); }
+    } catch (e) {} finally { setTimeout(() => btn.classList.remove("spinning"), 400); }
+  }
+
+  function renderPortfolio(keepForm) {
+    const list = pfLoad();
+    const body = el("sxPortfolioBody");
+    // Preserve whatever the user is typing in the add-form across price refreshes.
+    const keep = keepForm && el("sxPfQty") ? { q: el("sxPfQty").value, p: el("sxPfBuy").value, s: el("sxPfSym").value } : null;
+
+    let invested = 0, current = 0, day = 0, priced = 0;
+    const rows = list.map((h) => {
+      const q = pfQuotes[h.symbol];
+      const ltp = q && q.price != null ? q.price : null;
+      const inv = h.qty * h.buy;
+      const val = ltp != null ? h.qty * ltp : null;
+      if (val != null) { invested += inv; current += val; priced++; day += h.qty * (q.price - q.prev_close); }
+      return { h, q, ltp, inv, val, pnl: val != null ? val - inv : null, pnlPct: val != null ? (val - inv) / inv * 100 : null };
+    });
+    const totalPnl = current - invested;
+    const totalPct = invested ? totalPnl / invested * 100 : null;
+    const dayPct = (current - day) ? day / (current - day) * 100 : null;
+
+    const allocBase = rows.map((r) => ({ name: r.h.name || r.h.symbol, w: r.val != null ? r.val : r.inv })).sort((a, b) => b.w - a.w);
+    const allocTotal = allocBase.reduce((a, b) => a + b.w, 0) || 1;
+    const alloc = list.length ? `
+      <div class="section-title" style="margin-top:6px;">Allocation</div>
+      <div class="sx-alloc">${allocBase.map((a, i) => `<span style="width:${(a.w / allocTotal * 100).toFixed(2)}%;background:${sxCss(PF_COLORS[i % PF_COLORS.length])}"></span>`).join("")}</div>
+      <div class="sx-alloc-legend">${allocBase.slice(0, 6).map((a, i) => `<span><i style="background:${sxCss(PF_COLORS[i % PF_COLORS.length])}"></i>${escapeHtml(a.name)} ${(a.w / allocTotal * 100).toFixed(0)}%</span>`).join("")}</div>` : "";
+
+    body.innerHTML = `
+      ${list.length ? `
+      <div class="sx-grid">
+        <div class="sx-metric"><div class="k">Invested</div><div class="v">₹${sxNum(invested, 0)}</div></div>
+        <div class="sx-metric"><div class="k">Current value</div><div class="v">₹${sxNum(current, 0)}</div></div>
+        <div class="sx-metric"><div class="k">Total P&amp;L</div><div class="v ${sxDirClass(totalPnl)}">${priced ? (totalPnl >= 0 ? "+" : "−") + "₹" + sxNum(Math.abs(totalPnl), 0) : "—"}</div><div class="s ${sxDirClass(totalPnl)}">${priced ? sxPct(totalPct) : ""}</div></div>
+        <div class="sx-metric"><div class="k">Today's P&amp;L</div><div class="v ${sxDirClass(day)}">${priced ? (day >= 0 ? "+" : "−") + "₹" + sxNum(Math.abs(day), 0) : "—"}</div><div class="s ${sxDirClass(day)}">${priced ? sxPct(dayPct) : ""}</div></div>
+      </div>
+      ${priced < list.length ? `<div class="sx-note">${list.length - priced} holding${list.length - priced === 1 ? "" : "s"} without a live price are left out of the totals.</div>` : ""}
+      ${alloc}` : `<div class="empty-state" style="padding:24px 10px;">Your portfolio is empty. Add your first holding below.</div>`}
+
+      <div class="section-title">Add a holding</div>
+      <div class="sx-suggest-wrap">
+        <input class="sx-input" id="sxPfSym" type="text" placeholder="Search a stock…" autocomplete="off" />
+        <div class="search-suggestions" id="sxPfSug"></div>
+      </div>
+      <div class="sx-form">
+        <input class="sx-input" id="sxPfQty" type="number" inputmode="decimal" min="0" step="any" placeholder="Quantity" />
+        <input class="sx-input" id="sxPfBuy" type="number" inputmode="decimal" min="0" step="any" placeholder="Avg buy price (₹)" />
+      </div>
+      <button class="btn btn-primary" id="sxPfAdd">＋ Add to portfolio</button>
+      <div class="ai-error" id="sxPfErr" style="margin-top:8px;"></div>
+
+      ${list.length ? `<div class="section-title" style="margin-top:16px;">Holdings</div>` : ""}
+      ${rows.map((r) => `
+        <div class="sx-hold">
+          <div class="sx-hold-head">
+            <div><div class="nm" data-open="${escapeHtml(r.h.symbol)}" data-name="${escapeHtml(r.h.name || r.h.symbol)}">${escapeHtml(r.h.name || r.h.symbol)}</div><div class="sy">${escapeHtml(r.h.symbol)} · tap name for chart</div></div>
+            <button class="sx-x" data-del="${escapeHtml(r.h.symbol)}" aria-label="Remove ${escapeHtml(r.h.symbol)}">✕</button>
+          </div>
+          <div class="sx-hold-grid">
+            <div>Qty × Avg buy<b>${sxNum(r.h.qty, r.h.qty % 1 ? 2 : 0)} × ₹${sxNum(r.h.buy)}</b></div>
+            <div>Live price<b>${r.ltp != null ? "₹" + sxNum(r.ltp) : "—"} ${r.q ? `<span class="${sxDirClass(r.q.pct_change)}" style="font-size:11px;">${sxPct(r.q.pct_change)}</span>` : ""}</b></div>
+            <div>Invested → Value<b>₹${sxNum(r.inv, 0)} → ${r.val != null ? "₹" + sxNum(r.val, 0) : "—"}</b></div>
+            <div>P&amp;L<b class="${sxDirClass(r.pnl)}">${r.pnl != null ? (r.pnl >= 0 ? "+" : "−") + "₹" + sxNum(Math.abs(r.pnl), 0) + " (" + sxPct(r.pnlPct) + ")" : "—"}</b></div>
+          </div>
+        </div>`).join("")}
+      <div class="sx-note">🔒 Your holdings are saved only in this browser on this device — they are never uploaded. Only stock symbols are sent to fetch live prices. Clearing your browser data removes them. Prices can be delayed; this is a tracking aid, not investment advice.</div>`;
+
+    // restore form state
+    if (pfPick) el("sxPfSym").value = pfPick.name || pfPick.symbol;
+    if (keep) { el("sxPfQty").value = keep.q; el("sxPfBuy").value = keep.p; if (!pfPick) el("sxPfSym").value = keep.s; }
+
+    sxAttachSuggest(el("sxPfSym"), el("sxPfSug"), (sym, name) => { pfPick = { symbol: sym.toUpperCase(), name }; el("sxPfSym").value = name; });
+    el("sxPfSym").addEventListener("input", () => { pfPick = null; });
+    el("sxPfAdd").addEventListener("click", pfAdd);
+    body.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+      if (!confirm(`Remove ${b.dataset.del} from your portfolio?`)) return;
+      pfSave(pfLoad().filter((h) => h.symbol !== b.dataset.del));
+      renderPortfolio();
+    }));
+    body.querySelectorAll("[data-open]").forEach((n) => n.addEventListener("click", () => openAnalysis(n.dataset.open, n.dataset.name)));
+  }
+
+  function pfAdd() {
+    const err = el("sxPfErr"); err.textContent = "";
+    const typed = el("sxPfSym").value.trim();
+    let pick = pfPick;
+    if (!pick && /^[A-Za-z0-9&\-._^]{1,25}$/.test(typed)) pick = { symbol: typed.toUpperCase(), name: typed.toUpperCase() }; // typed a ticker directly
+    const qty = parseFloat(el("sxPfQty").value), buy = parseFloat(el("sxPfBuy").value);
+    if (!pick) { err.textContent = "Search for a stock and pick it from the list."; return; }
+    if (!(qty > 0)) { err.textContent = "Enter a quantity greater than 0."; return; }
+    if (!(buy > 0)) { err.textContent = "Enter your average buy price."; return; }
+    const list = pfLoad();
+    const existing = list.find((h) => h.symbol === pick.symbol);
+    if (existing) { // merge into one holding with a weighted-average buy price
+      const total = existing.qty + qty;
+      existing.buy = (existing.qty * existing.buy + qty * buy) / total;
+      existing.qty = total;
+    } else {
+      list.push({ symbol: pick.symbol, name: pick.name, qty, buy, added: new Date().toISOString() });
+    }
+    pfSave(list);
+    pfPick = null;
+    renderPortfolio();
+    refreshPortfolioPrices();
+  }
+
+  el("sxPortfolioBtn").addEventListener("click", () => openPortfolio());
+  el("sxPortfolioBack").addEventListener("click", () => sxClosePage("sxPortfolioPage"));
+  el("sxPortfolioRefresh").addEventListener("click", refreshPortfolioPrices);
+
+  // ---------- Entry points from stock cards (event delegation) ----------
+  document.addEventListener("click", (e) => {
+    const open = e.target.closest("[data-sx-open]");
+    if (open) { openAnalysis(open.dataset.sxOpen, open.dataset.sxName); return; }
+    const cmp = e.target.closest("[data-sx-compare]");
+    if (cmp) { openCompare({ symbol: cmp.dataset.sxCompare, name: cmp.dataset.sxName }); }
+  });
 
   // ---------- Init ----------
   loadTicker();
